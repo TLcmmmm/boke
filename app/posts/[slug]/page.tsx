@@ -12,7 +12,8 @@ interface PostPageProps {
 }
 
 export function generateStaticParams() {
-  return getPostSlugs()
+  const slugs = getPostSlugs()
+  return slugs.length > 0 ? slugs : [{ slug: "_empty" }]
 }
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
