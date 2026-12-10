@@ -15,7 +15,7 @@ export default function Page() {
             <span className="flex size-8 items-center justify-center border border-emerald-400/50 bg-emerald-400/10 text-emerald-300 transition-colors group-hover:bg-emerald-400/20">
               <Cpu className="size-4" aria-hidden="true" />
             </span>
-            <span className="tracking-wide text-[#d7e2dc]">Boke Agent Lab</span>
+            <span className="tracking-wide text-[#d7e2dc]">TLCM Agent Lab</span>
           </Link>
           <nav aria-label="主导航" className="flex items-center gap-5 font-mono text-xs text-[#8d9c94] sm:gap-8 sm:text-sm">
             <a className="transition-colors hover:text-emerald-300" href="#articles">
@@ -26,7 +26,7 @@ export default function Page() {
             </a>
             <a
               className="inline-flex items-center gap-1 text-emerald-300 transition-colors hover:text-emerald-200"
-              href="mailto:hello@boke.lab"
+              href="mailto:jie17435@gmail.com"
             >
               联系 <ArrowUpRight className="size-3" aria-hidden="true" />
             </a>
@@ -44,7 +44,7 @@ export default function Page() {
             和 Agent 一起，<span className="text-emerald-300">把想法运行起来。</span>
           </h1>
           <p className="mt-7 max-w-lg text-base leading-8 text-[#9baaa2] sm:text-lg">
-            这里是 Boke Agent Lab。记录 AI Agent 的工程实践、工具设计和工作流实验，分享那些让系统真正可靠的细节。
+            这里是 TLCM Agent Lab。记录 AI Agent 的工程实践、工具设计和工作流实验，分享那些让系统真正可靠的细节。
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs text-[#718079]">
             <span className="inline-flex items-center gap-2">
@@ -66,7 +66,7 @@ export default function Page() {
               0: [
                 "[boot] loading tools: 04",
                 "[boot] memory store: connected",
-                "[boot] Boke Agent Lab is ready",
+                "[boot] TLCM Agent Lab is ready",
               ],
               1: [
                 "core      online    12ms",
@@ -75,7 +75,7 @@ export default function Page() {
               ],
               2: ["drafts/agent-notes -> main", "published 3 posts"],
             }}
-            username="boke"
+            username="tlcm"
             enableSound={false}
             typingSpeed={36}
             delayBetweenCommands={700}
@@ -97,14 +97,14 @@ export default function Page() {
           <h2 className="mt-3 text-2xl font-medium tracking-tight text-[#edf3ef] sm:text-3xl">保持好奇，持续交付。</h2>
         </div>
         <div className="max-w-2xl text-sm leading-8 text-[#98a79f]">
-          <p>Boke Agent Lab 是一个个人实验场，关注模型能力之外的工程问题：如何让工具可控，让状态可恢复，让每次运行都能被解释。</p>
+          <p>TLCM Agent Lab 是一个个人实验场，关注模型能力之外的工程问题：如何让工具可控，让状态可恢复，让每次运行都能被解释。</p>
           <p className="mt-4">文章以本地 MDX 维护。没有噪音，没有复杂后台，只有经过验证的想法和可以带走的代码。</p>
         </div>
       </section>
 
       <footer className="border-t border-[#1b2622]">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 py-7 font-mono text-[11px] text-[#617068] sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <span>© {new Date().getFullYear()} Boke Agent Lab</span>
+          <span>© {new Date().getFullYear()} TLCM Agent Lab</span>
           <span className="text-[#4d5c54]">made with curiosity / shipped with care</span>
         </div>
       </footer>

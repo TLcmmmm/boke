@@ -19,10 +19,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
   const { slug } = await params
   const post = getPostBySlug(slug)
-  if (!post) return { title: "文章不存在 | Boke Agent Lab" }
+  if (!post) return { title: "文章不存在 | TLCM Agent Lab" }
 
   return {
-    title: `${post.title} | Boke Agent Lab`,
+    title: `${post.title} | TLCM Agent Lab`,
     description: post.description,
   }
 }
@@ -48,7 +48,7 @@ export default async function PostPage({ params }: PostPageProps) {
     <main className="min-h-svh bg-[#080b0a] text-[#e8eeea]">
       <header className="border-b border-[#1b2622]">
         <div className="mx-auto flex h-18 w-full max-w-4xl items-center justify-between px-5 sm:px-8">
-          <Link href="/" className="font-mono text-sm tracking-wide text-[#d7e2dc] transition-colors hover:text-emerald-300">Boke Agent Lab</Link>
+          <Link href="/" className="font-mono text-sm tracking-wide text-[#d7e2dc] transition-colors hover:text-emerald-300">TLCM Agent Lab</Link>
           <Link href="/#articles" className="inline-flex items-center gap-2 font-mono text-xs text-[#8d9c94] transition-colors hover:text-emerald-300">
             <ArrowLeft className="size-3.5" aria-hidden="true" /> 返回文章列表
           </Link>

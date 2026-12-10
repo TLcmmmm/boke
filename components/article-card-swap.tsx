@@ -147,7 +147,7 @@ export function ArticleCardSwap({ posts }: ArticleCardSwapProps) {
                 key={`${post.slug}-${offset === 0 ? activeIndex : "stack"}`}
                 commands={session.commands}
                 outputs={session.outputs}
-                username="boke"
+                username="tlcm"
                 enableSound={false}
                 typingSpeed={26}
                 delayBetweenCommands={450}
