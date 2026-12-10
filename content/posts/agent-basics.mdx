@@ -1,0 +1,53 @@
+---
+title: "Agent 基础：从循环到工具调用"
+description: "理解 Agent 的最小运行时：观察、思考、行动，再把结果写回下一轮上下文。"
+date: "2026-07-15"
+tags:
+  - Agent 基础
+  - Loop
+  - Tool calling
+readTime: "8 分钟"
+slug: "agent-basics"
+---
+
+## Agent 到底多了什么
+
+一个普通的 LLM 调用通常是「输入 -> 输出」。Agent 则把输出接回系统，形成一个可暂停、可检查的循环：
+
+1. **Observe**：收集用户请求、工具结果和运行状态。
+2. **Think**：让模型决定下一步动作，或判断任务已经完成。
+3. **Act**：调用一个有明确输入输出契约的工具。
+
+这个循环并不神秘。真正影响体验的是状态如何保存、错误如何返回，以及什么时候应该停止。
+
+```ts
+type Step =
+  | { type: "tool_call"; name: string; input: unknown }
+  | { type: "final"; output: string }
+
+async function runAgent(input: string) {
+  const context = [{ role: "user", content: input }]
+
+  for (let turn = 0; turn < 8; turn += 1) {
+    const step: Step = await model.next(context)
+    if (step.type === "final") return step.output
+
+    const result = await tools.execute(step.name, step.input)
+    context.push({ role: "tool", content: result })
+  }
+
+  throw new Error("Agent reached its step limit")
+}
+```
+
+## 先做可观测的最小循环
+
+不要一开始就堆叠规划器、记忆库和多 Agent 协作。先给每一轮生成一个 `runId`，记录模型选择、工具入参、耗时和结果摘要。这样你才能回答「它为什么在这一轮做了这个决定」。
+
+一个实用的停止条件至少包括：模型返回最终答案、工具连续失败、达到最大轮数、或者用户主动取消。把这些条件写成代码，而不是依赖提示词里的「请适时停止」。
+
+## 工具调用是边界
+
+Agent 的能力来自工具，但可靠性来自边界。工具应当是窄接口、可重试、幂等，并且返回机器可读的错误。下一篇会从 schema、超时和权限三个角度拆解这个边界。
+
+> Agent 不是更长的 prompt，而是一段有状态、可观测、可停止的程序。

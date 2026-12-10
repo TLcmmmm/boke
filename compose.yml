@@ -1,0 +1,13 @@
+services:
+  boke-agent-lab:
+    build:
+      context: .
+    image: boke-agent-lab:latest
+    container_name: boke-agent-lab
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3100:3100"
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: 3100
